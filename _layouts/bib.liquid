@@ -187,6 +187,36 @@
       </div>
     {% endif %}
 
+    {% if entry.selected == 'true' %}
+      {% comment %}
+        Selected papers get a Paper and a Project Page link. Until a link is
+        released it points back to the home page ("Coming soon" on hover).
+      {% endcomment %}
+      {% assign paper_link = entry.html %}
+      {% if paper_link == nil and entry.arxiv %}
+        {% assign paper_link = entry.arxiv | prepend: 'https://arxiv.org/abs/' %}
+      {% endif %}
+      {% if paper_link == nil and entry.doi %}
+        {% assign paper_link = entry.doi | prepend: 'https://doi.org/' %}
+      {% endif %}
+      {% if paper_link == nil %}
+        {% assign paper_link = entry.pdf %}
+      {% endif %}
+      {% assign home_link = '/' | relative_url %}
+      <div class="pub-links">
+        {% if paper_link %}
+          <a class="pub-link" href="{{ paper_link }}" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines"></i>Paper</a>
+        {% else %}
+          <a class="pub-link pending" href="{{ home_link }}" title="Coming soon"><i class="fa-regular fa-file-lines"></i>Paper</a>
+        {% endif %}
+        {% if entry.website %}
+          <a class="pub-link" href="{{ entry.website }}" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i>Project Page</a>
+        {% else %}
+          <a class="pub-link pending" href="{{ home_link }}" title="Coming soon"><i class="fa-solid fa-globe"></i>Project Page</a>
+        {% endif %}
+      </div>
+    {% endif %}
+
     {% if site.enable_publication_badges %}
       {% assign entry_has_altmetric_badge = false %}
       {% if entry.altmetric and entry.altmetric != 'false' %}

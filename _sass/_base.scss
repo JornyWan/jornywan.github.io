@@ -388,6 +388,56 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+// Paper / Project Page links under each Selected paper: quiet pills that
+// echo the Selected / Full List toggle and take the theme color on hover
+
+.publications .pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+
+  .pub-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.12rem 0.7rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--global-text-color-light);
+    text-decoration: none;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+
+    i {
+      font-size: 0.72rem;
+    }
+
+    &:hover {
+      color: var(--global-theme-color);
+      border-color: var(--global-theme-color);
+      text-decoration: none;
+    }
+
+    // Not released yet: lighter, and it only leads back to the home page
+    &.pending {
+      opacity: 0.6;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+#full-papers .pub-links {
+  display: none;
+}
+
 // Lists with a right-aligned date (Teaching)
 
 .dated-list {
